@@ -34,6 +34,7 @@ def inject_egg_palette_css():
     amber_dark = "#9A5B09"
     amber_soft = "rgba(200, 122, 20, 0.15)"
     cocoa_dark = "#3B2414"
+    cocoa_dropzone = "#4D301B"
     cocoa_text = "#2D1B0E"
     cocoa_muted = "#5E4330"
     border_cream = "#DFCCA8"
@@ -134,20 +135,95 @@ def inject_egg_palette_css():
         section[data-testid="stSidebar"] span,
         section[data-testid="stSidebar"] label,
         section[data-testid="stSidebar"] div,
+        section[data-testid="stSidebar"] small,
         section[data-testid="stSidebar"] h1,
         section[data-testid="stSidebar"] h2,
         section[data-testid="stSidebar"] h3 {{
             color: {cream_bg} !important;
         }}
-        section[data-testid="stSidebar"] div[data-testid="stFileUploaderDropzone"] {{
-            background-color: #4D301B !important;
-            border: 1px dashed {amber_primary} !important;
-            border-radius: 10px !important;
+
+        /* Perbaikan File Uploader Dropzone & Tombol Upload di Sidebar */
+        section[data-testid="stSidebar"] [data-testid="stFileUploader"] {{
+            width: 100% !important;
         }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"],
+        section[data-testid="stSidebar"] div[data-testid="stFileUploaderDropzone"] {{
+            background-color: {cocoa_dropzone} !important;
+            background: {cocoa_dropzone} !important;
+            border: 1.5px dashed {amber_primary} !important;
+            border-radius: 12px !important;
+            padding: 16px 14px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 10px !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] > div,
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] section {{
+            background: transparent !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            gap: 4px !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] span,
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small {{
+            color: {cream_bg} !important;
+            opacity: 0.92 !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] svg {{
+            fill: {amber_primary} !important;
+            color: {amber_primary} !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button,
+        section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {{
+            background-color: {cream_pill} !important;
+            background: {cream_pill} !important;
+            color: {cocoa_text} !important;
+            border: 1px solid {border_cream} !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            padding: 6px 14px !important;
+            margin-top: 4px !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button span,
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button p,
+        section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] span,
+        section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] p {{
+            color: {cocoa_text} !important;
+            opacity: 1 !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button:hover,
+        section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {{
+            background-color: {amber_primary} !important;
+            background: {amber_primary} !important;
+            border-color: {amber_dark} !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button:hover span,
+        section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button:hover p,
+        section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover span,
+        section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover p {{
+            color: #FFFFFF !important;
+        }}
+
         section[data-testid="stSidebar"] div[data-baseweb="select"] > div {{
-            background-color: #4D301B !important;
+            background-color: {cocoa_dropzone} !important;
             border-color: #734A2C !important;
             border-radius: 8px !important;
+        }}
+        section[data-testid="stSidebar"] ul[role="listbox"] {{
+            background-color: {cocoa_dark} !important;
+            border: 1px solid #734A2C !important;
+        }}
+        section[data-testid="stSidebar"] ul[role="listbox"] li {{
+            background-color: {cocoa_dark} !important;
+            color: {cream_bg} !important;
+        }}
+        section[data-testid="stSidebar"] ul[role="listbox"] li:hover {{
+            background-color: {amber_primary} !important;
+            color: #FFFFFF !important;
         }}
 
         .egg-header {{
